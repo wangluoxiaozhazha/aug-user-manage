@@ -1,0 +1,71 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.wlxzz.aug-cx</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+    <name>Augment User Manage</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://www.wlxzz.com">WLXZZ</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+    <description><![CDATA[
+    <h3>Augment User Manage</h3>
+    <p>一个用于管理和监控 Augment 用户信息的 IntelliJ IDEA 插件。</p>
+
+    <h4>主要功能：</h4>
+    <ul>
+        <li><strong>状态栏显示</strong>：在 IDEA 右下角状态栏实时显示剩余次数</li>
+        <li><strong>详细信息查看</strong>：通过帮助菜单查看完整的账户信息</li>
+        <li><strong>Portal URL 配置</strong>：在设置面板中配置 Portal URL</li>
+        <li><strong>自动刷新</strong>：定期自动更新使用情况</li>
+        <li><strong>连接测试</strong>：验证 Portal URL 配置的有效性</li>
+    </ul>
+
+    <h4>使用方法：</h4>
+    <ol>
+        <li>在 <em>File → Settings → Tools → Augment</em> 中配置 Portal URL</li>
+        <li>状态栏将自动显示剩余次数</li>
+        <li>通过 <em>Help → Augment Token 信息</em> 查看详细信息</li>
+    </ol>
+  ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- 状态栏组件 -->
+        <statusBarWidgetFactory
+            implementation="com.wlxzz.augcx.ui.AugmentStatusBarWidgetFactory"
+            id="AugmentStatusBar"
+            order="after memory" />
+
+        <!-- 设置面板 -->
+        <applicationConfigurable
+            parentId="tools"
+            instance="com.wlxzz.augcx.ui.AugmentConfigurable"
+            id="com.wlxzz.augcx.configurable"
+            displayName="Augment User Manage" />
+
+        <!-- 应用服务 -->
+        <applicationService
+            serviceImplementation="com.wlxzz.augcx.service.AugmentTokenService" />
+    </extensions>
+
+    <!-- Actions -->
+    <actions>
+        <!-- 帮助菜单中的Augment信息 -->
+        <action id="com.wlxzz.augcx.ShowAugmentInfo"
+                class="com.wlxzz.augcx.action.ShowAugmentInfoAction"
+                text="Augment Token 信息"
+                description="显示Augment Token的详细信息">
+            <add-to-group group-id="HelpMenu" anchor="after" relative-to-action="About" />
+        </action>
+    </actions>
+</idea-plugin>
